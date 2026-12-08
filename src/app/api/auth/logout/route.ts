@@ -9,7 +9,7 @@ export async function DELETE() {
   try {
     logCall();
 
-    const sid = cookies().get(SESSION_COOKIE_NAME)?.value ?? null;
+    const sid = (await cookies()).get(SESSION_COOKIE_NAME)?.value ?? null;
     // Authentication
     if (!sid) {
       // idempotent operation

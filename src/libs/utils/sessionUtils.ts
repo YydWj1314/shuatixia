@@ -30,7 +30,7 @@ export function createSession(): InsertSessionResult {
  * @param sid
  */
 export async function storeSessionInResponse(sid: string) {
-  cookies().set(SESSION_COOKIE_NAME, sid, {
+  (await cookies()).set(SESSION_COOKIE_NAME, sid, {
     httpOnly: true,
     secure: true,
     sameSite: 'lax',
@@ -53,10 +53,10 @@ export function hashSession(input: string): string {
  * @returns
  */
 export async function authSessionInServer(): Promise<number | null> {
-  try {
-    const sid = cookies().get(SESSION_COOKIE_NAME)?.value;
-    if (!sid) return null;
+  const sid = (await cookies()).get(SESSION_COOKIE_NAME)?.value;
+  if (!sid) return null;
 
+  try {
     const hashedSid = hashSession(sid);
     // getUserIdBySession 内部请校验 expires_at > now()
     const userId = await getUserIdBySession(hashedSid);

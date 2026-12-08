@@ -5,7 +5,7 @@ import MDXRenderer from '@/components/MDXRenderer';
 import QuestionDetailClient from '@/components/QuestionDetailClient';
 
 //
-type PageProps = { params: { questionId: string } };
+type PageProps = { params: Promise<{ questionId: string }> };
 
 // 可选：SEO
 // export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -14,7 +14,7 @@ type PageProps = { params: { questionId: string } };
 // }
 
 export default async function QuestionDetailPage({ params }: PageProps) {
-  const questionId = Number(params.questionId);
+  const questionId = Number((await params).questionId);
   // console.log('[questions/[questionId]]', params);
 
   if (!Number.isFinite(questionId)) {

@@ -7,14 +7,15 @@ import { searchQuestionsByStr } from '@/libs/database/db_questions';
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: { str?: string };
+  searchParams: Promise<{ str?: string | string[] }>;
 }) {
   const userId = await authSessionInServer();
   if (!userId) {
     redirect('/login');
   }
 
-  const str = searchParams.str ?? '';
+  const { str: query } = await searchParams;
+  const str = Array.isArray(query) ? (query[0] ?? '') : (query ?? '');
   const questions: QuestionInShowList[] = await searchQuestionsByStr(str);
 
   return <SearchClient questions={questions} />;

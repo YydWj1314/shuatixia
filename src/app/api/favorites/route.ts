@@ -38,10 +38,7 @@ export async function DELETE(req: Request) {
  * @param param1
  * @returns
  */
-export async function GET(
-  req: Request,
-  { params }: { params: { bankId: string } },
-) {
+export async function GET(req: Request) {
   logCall();
   try {
     // Authentication
@@ -56,8 +53,8 @@ export async function GET(
       );
     }
 
-    // Get bankId from url path
-    const bankId = Number(params.bankId);
+    // Get bankId from the query string
+    const bankId = Number(new URL(req.url).searchParams.get('bankId'));
     const bankIdNum = Number(bankId);
     if (!Number.isFinite(bankIdNum) || bankIdNum <= 0) {
       // console.warn('[/api/banks/[bankId]/favorites]] invalid bankId:', bankId);

@@ -5,7 +5,6 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import {
-  authSessionInServer,
   createSession,
   storeSessionInResponse,
 } from '@/libs/utils/sessionUtils';
@@ -55,7 +54,6 @@ export async function POST(req: Request) {
 
     // Create cookie session(unHashed sid ) and store
     const { sid, expiresAt } = createSession();
-    await storeSessionInResponse(sid);
 
     // Insert session into db
     const { hashedSid } = await insertSession(sbAdmin, sid, user.id, expiresAt);
@@ -64,6 +62,7 @@ export async function POST(req: Request) {
     if (!hashedSid) {
       return NextResponse.json({ error: 'Login failed' }, { status: 500 });
     }
+    await storeSessionInResponse(sid);
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error(e);

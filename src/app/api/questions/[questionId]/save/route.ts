@@ -9,7 +9,7 @@ import {
 
 export async function POST(
   req: Request,
-  { params }: { params: { questionId: string } },
+  { params }: { params: Promise<{ questionId: string }> },
 ) {
   logCall();
   try {
@@ -24,7 +24,7 @@ export async function POST(
     }
 
     // Get questionId from url path
-    const questionId = Number(params.questionId);
+    const questionId = Number((await params).questionId);
 
     if (!Number.isFinite(questionId) || questionId <= 0) {
       return NextResponse.json(
@@ -53,7 +53,7 @@ export async function POST(
  */
 export async function DELETE(
   req: Request,
-  { params }: { params: { questionId: string } },
+  { params }: { params: Promise<{ questionId: string }> },
 ) {
   logCall();
   try {
@@ -68,7 +68,7 @@ export async function DELETE(
     }
 
     // Get questionId from url path
-    const questionId = Number(params.questionId);
+    const questionId = Number((await params).questionId);
     if (!Number.isFinite(questionId) || questionId <= 0) {
       // console.warn('[/api/questions/[questionId]/favorites]] invalid questionId:', questionId);
       return NextResponse.json(
@@ -96,7 +96,7 @@ export async function DELETE(
  */
 export async function GET(
   req: Request,
-  { params }: { params: { questionId: string } },
+  { params }: { params: Promise<{ questionId: string }> },
 ) {
   logCall();
   try {
@@ -108,7 +108,7 @@ export async function GET(
     }
 
     // Get questionId from url path
-    const questionId = Number(params.questionId);
+    const questionId = Number((await params).questionId);
     if (!Number.isFinite(questionId) || questionId <= 0) {
       // console.warn('[/api/questions/[questionId]/favorites]] invalid questionId:', questionId);
       return NextResponse.json(

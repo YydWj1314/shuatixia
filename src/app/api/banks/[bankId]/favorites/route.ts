@@ -30,7 +30,7 @@ import { logCall } from '@/libs/utils/logUtils';
  */
 export async function POST(
   req: Request,
-  { params }: { params: { bankId: string } },
+  { params }: { params: Promise<{ bankId: string }> },
 ) {
   logCall();
   try {
@@ -45,7 +45,7 @@ export async function POST(
     }
 
     // Get bankId from url path
-    const bankId = Number(params.bankId);
+    const bankId = Number((await params).bankId);
     // Get bankId
     const bankIdNum = Number(bankId);
     if (!Number.isFinite(bankIdNum) || bankIdNum <= 0) {
@@ -76,7 +76,7 @@ export async function POST(
  */
 export async function DELETE(
   req: Request,
-  { params }: { params: { bankId: string } },
+  { params }: { params: Promise<{ bankId: string }> },
 ) {
   logCall();
   try {
@@ -91,7 +91,7 @@ export async function DELETE(
     }
 
     // Get bankId from url path
-    const bankId = Number(params.bankId);
+    const bankId = Number((await params).bankId);
     const bankIdNum = Number(bankId);
     if (!Number.isFinite(bankIdNum) || bankIdNum <= 0) {
       // console.warn('[/api/banks/[bankId]/favorites]] invalid bankId:', bankId);
@@ -120,7 +120,7 @@ export async function DELETE(
  */
 export async function GET(
   _req: Request,
-  { params }: { params: { bankId: string } },
+  { params }: { params: Promise<{ bankId: string }> },
 ) {
   logCall();
 
@@ -135,7 +135,7 @@ export async function GET(
     }
 
     // Validate bankId
-    const bankId = Number(params.bankId);
+    const bankId = Number((await params).bankId);
     if (!Number.isFinite(bankId) || bankId <= 0) {
       return NextResponse.json(
         { ok: false, error: 'Invalid bankId' },

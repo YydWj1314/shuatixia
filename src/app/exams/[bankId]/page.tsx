@@ -10,14 +10,14 @@ import MDXRenderer from '@/components/MDXRenderer';
 export default async function ExamPage({
   params,
 }: {
-  params: { bankId: string };
+  params: Promise<{ bankId: string }>;
 }) {
   const userId = await authSessionInServer();
   if (!userId) {
     redirect('/login');
   }
 
-  const bankId = Number(params.bankId);
+  const bankId = Number((await params).bankId);
   if (!Number.isFinite(bankId) || bankId <= 0) notFound();
 
   const [questions, bank] = await Promise.all([
