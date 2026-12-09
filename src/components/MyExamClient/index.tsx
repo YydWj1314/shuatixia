@@ -75,6 +75,10 @@ export default function ExamClient({
     toggleSave,
   } = useQuestionSaved(Number(curr?.id));
 
+  if (!curr) {
+    return <p role="status">You have no saved questions yet.</p>;
+  }
+
   const toggleMark = () => {
     const id = Number(curr.id);
     setMarks((prev) => {
